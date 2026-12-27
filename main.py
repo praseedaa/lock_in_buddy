@@ -1,4 +1,3 @@
-a=int(input())
 tasks=[]
 def display_tasks():
     print("""
@@ -10,14 +9,14 @@ def display_tasks():
     print("Enter your choice: ")
 def add_task():
     task=input("enter the task!")
-    tasks.append({"Task":task,"Done":"False"})
+    tasks.append({"Task":task,"Done":False})
     print(f"task '{task}' added!")
 def view_task():
     if not tasks:
         print("no tasks available!")
     else:
         for i,j in enumerate(tasks):
-            print(f"{i+1}. {j['Task']} - {'Completed' if j['Done']=='True' else 'Not Completed'}")
+            print(f"{i+1}. {j['Task']} - {'Completed' if j['Done'] else 'Not Completed'}")
 def mark_done():
     view_task()
     if not tasks:
@@ -25,7 +24,7 @@ def mark_done():
     try:
         task_num=int(input("Enter the task number to mark as completed: "))
         if 1 <= task_num <= len(tasks):
-            tasks[task_num-1]["Done"]="True"
+            tasks[task_num-1]["Done"]=True
             print(f"Task '{tasks[task_num-1]['Task']}' marked as completed!")
         else:
             print("Invalid task number!") 
@@ -47,17 +46,16 @@ def delete_task():
 while True:
     display_tasks()
     choice=input("choose!")
-    try:
-        if choice=="1":
-            add_task()
-        elif choice=="2":
-            view_task()
-        elif choice=="3":
-            mark_done()
-        elif choice=="4":
-            delete_task()
-        elif choice=="5":
-            print("bye!")
-            break
-    except ValueError:
+    if choice=="1":
+        add_task()
+    elif choice=="2":
+        view_task()
+    elif choice=="3":
+        delete_task()
+    elif choice=="4":
+        mark_done()
+    elif choice=="5":
+        print("bye!")
+        break
+    else:
         print("please enter a valid choice!")
